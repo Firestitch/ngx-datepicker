@@ -25,6 +25,7 @@ import { RangePickerRef } from '../../../classes/range-picker-ref';
 import { createDateFromValue } from '../../../helpers/create-date-from-value';
 import { formatDateTime } from '../../../helpers/format-date-time';
 import { parseDate } from '../../../helpers/parse-date';
+import { setTimeOfDay } from '../../../helpers/set-time-of-day';
 
 
 @Directive()
@@ -218,11 +219,7 @@ export abstract class RangePickerComponent<D = any> extends FsPickerBaseComponen
 
   public updateValue(value): void {
     if (this.view === PickerViewType.Time && isValid(this._value) && isValid(value)) {
-      this._value.setHours(value.getHours());
-      this._value.setMinutes(value.getMinutes());
-      this._value.setSeconds(value.getSeconds());
-
-      value = new Date(this._value);
+      value = setTimeOfDay(this._value, value);
     }
 
     this._value = value;

@@ -21,6 +21,7 @@ import { FsDatePickerDialogFactory } from '../../../libs/dialog/services/dialog-
 import { FsDatePickerBaseComponent } from '../../classes/date-picker-base-component';
 import { createDateFromValue } from '../../helpers/create-date-from-value';
 import { formatDateTime } from '../../helpers/format-date-time';
+import { setTimeOfDay } from '../../helpers/set-time-of-day';
 import { FsDatePickerTriggerComponent } from '../date-picker-trigger/date-picker-trigger.component';
 
 
@@ -126,11 +127,7 @@ export class FsDatePickerComponent extends FsDatePickerBaseComponent implements 
 
   public updateValue(value) {
     if (this.view === PickerViewType.Time && isValid(this._value) && isValid(value)) {
-      this._value.setHours(value.getHours());
-      this._value.setMinutes(value.getMinutes());
-      this._value.setSeconds(value.getSeconds());
-
-      value = new Date(this._value.getTime());
+      value = setTimeOfDay(this._value, value);
     }
 
     if (

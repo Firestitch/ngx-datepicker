@@ -117,4 +117,22 @@ describe('FsTimePickerComponent blur', () => {
     expect(input.value).toBeFalsy();
   }));
 
+  // The form keeps the Date it handed the picker as the value Discard puts back
+  it('picks a time without changing the Date it was handed', fakeAsync(() => {
+    const handed = new Date(2026, 10, 30, 14, 15);
+    host.control.setValue(handed);
+    fixture.detectChanges();
+
+    blur('9:30 AM');
+    tick();
+
+    const value = host.control.value;
+
+    expect(handed.getHours()).toBe(14);
+    expect(handed.getMinutes()).toBe(15);
+    expect(value.getDate()).toBe(30);
+    expect(value.getHours()).toBe(9);
+    expect(value.getMinutes()).toBe(30);
+  }));
+
 });

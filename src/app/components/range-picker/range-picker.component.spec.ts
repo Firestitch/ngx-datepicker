@@ -88,4 +88,18 @@ describe('Time-view range picker blur', () => {
     expect(host.startDate).toBeNull();
   }));
 
+  // The form keeps the Date it handed the picker as the value Discard puts back
+  it('picks a time without changing the Date it was handed', fakeAsync(() => {
+    const handed = host.startDate;
+
+    blur('3:30 PM');
+    tick();
+
+    expect(handed.getHours()).toBe(9);
+    expect(handed.getMinutes()).toBe(0);
+    expect(host.startDate.getDate()).toBe(10);
+    expect(host.startDate.getHours()).toBe(15);
+    expect(host.startDate.getMinutes()).toBe(30);
+  }));
+
 });
