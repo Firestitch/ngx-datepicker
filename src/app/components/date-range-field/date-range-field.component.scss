@@ -19,26 +19,21 @@
   }
 
   // The subscript area keeps Material's standard inset, so fs-form's messages
-  // sit where they do under every other field. Only the preset chip moves out
-  // to the field's left border, by the hint wrapper's 16px padding.
-  // A block, because mat-hint is inline: the chip inside it is a block, which
-  // breaks out of an inline hint, so the margin never moved it and the hint's
-  // padding pushed an empty line in above it.
+  // sit where they do under every other field. The preset chip sits in it at
+  // the field's left border, as high as a hint's text, and out of the flow: it
+  // lies over the 22px spacer @firestitch/style puts under every hint instead
+  // of stacking above it, so the area stays about as tall as any field's.
   .fs-date-range-hint {
-    display: block;
-    margin-left: -16px;
-
-    &:has(fs-chip) {
-      padding-top: 4px;
-    }
+    position: absolute;
+    top: 3px;
+    left: 0;
   }
 
-  // With the preset chip on, the area under the field is always one chip tall,
-  // whether it holds the chip, fs-form's message or nothing, so picking,
-  // clearing or an error never moves the page below. 28px is the chip and the
-  // gap above it; 22px is the spacer @firestitch/style puts under every hint.
+  // With the preset chip on, the area under the field is the 24px chip with
+  // 3px above and below it, whether the chip shows or not, so picking a range
+  // a preset names, or one none does, never moves the page below.
   &.fs-date-range-has-chip .mat-mdc-form-field-hint-wrapper {
-    min-height: calc(28px + 22px);
+    min-height: 27px;
   }
 
   // Same size and place as the other pickers' calendar icon (fs-datepicker-trigger):
