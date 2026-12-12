@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, Renderer2, ViewChild, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, ChangeDetectorRef, Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, Renderer2, ViewChild, inject } from '@angular/core';
 
 import { ScrollPickerComponent, FsScrollPickerModule } from '@firestitch/scroll-picker';
 
@@ -17,7 +17,7 @@ import { FormsModule } from '@angular/forms';
     standalone: true,
     imports: [FsScrollPickerModule, FormsModule],
 })
-export class FsDateScrollPickerDialogComponent implements OnInit, OnDestroy {
+export class FsDateScrollPickerDialogComponent implements OnInit, AfterViewInit, OnDestroy {
   element = inject(ElementRef);
   private _cdRef = inject(ChangeDetectorRef);
   private _renderer = inject(Renderer2);
@@ -125,6 +125,12 @@ export class FsDateScrollPickerDialogComponent implements OnInit, OnDestroy {
     }
 
     this._pullToRefreshDisable();
+  }
+
+  public ngAfterViewInit(): void {
+    // The wheels no longer report the value they are given, so Select without a turn of
+    // them would save nothing: report the date they open on
+    Promise.resolve().then(() => this.change());
   }
 
   public ngOnDestroy(): void {
