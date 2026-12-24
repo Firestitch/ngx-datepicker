@@ -103,7 +103,14 @@ export abstract class FsDatePickerBaseComponent<D = any> extends FsPickerBaseCom
     fromEvent(this.el, 'keydown')
       .pipe(
         filter(() => this.editable),
-        tap(() => this.close()),
+        tap((event: KeyboardEvent) => {
+          // Spent on the picker: passed on, it would close the dialog the field is in as well
+          if (event.key === 'Escape' && this._dateDialogRef) {
+            event.stopPropagation();
+          }
+
+          this.close();
+        }),
         filter((event: KeyboardEvent) => ['Tab', 'Enter', 'Escape'].includes(event.key)),
         takeUntil(this.destroy$),
       )

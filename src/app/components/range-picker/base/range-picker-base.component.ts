@@ -430,7 +430,14 @@ export abstract class RangePickerComponent<D = any> extends FsPickerBaseComponen
   private _listenKeydown(): void {
     fromEvent(this.el, 'keydown')
       .pipe(
-        tap(() => this.close()),
+        tap((event: KeyboardEvent) => {
+          // Spent on the picker: passed on, it would close the dialog the field is in as well
+          if (event.key === 'Escape' && this._dateDialogRef) {
+            event.stopPropagation();
+          }
+
+          this.close();
+        }),
         filter((event: KeyboardEvent) => ['Tab', 'Enter', 'Escape'].includes(event.key)),
         takeUntil(this.destroy$),
       )
