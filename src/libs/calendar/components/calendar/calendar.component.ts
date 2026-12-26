@@ -88,6 +88,10 @@ export class FsDatePickerCalendarComponent implements OnInit, OnChanges {
   @Input()
   public showToday = true;
 
+  /** The day marked as today; the reader's own when not given. */
+  @Input()
+  public currentDate = new Date();
+
   @Input()
   public daySize;
 
@@ -116,12 +120,7 @@ export class FsDatePickerCalendarComponent implements OnInit, OnChanges {
 
   public weekDaysList = [];
 
-  public currentDate = new Date();
-  public today: any = {
-    date: format(this.currentDate, 'yyyy-MM-dd'),
-    month: this.currentDate.getMonth(),
-    year: this.currentDate.getFullYear(),
-  };
+  public today: any = this._getToday();
 
   public highlightedRangeDays: {
     data: Record<string, boolean>;
@@ -166,6 +165,10 @@ export class FsDatePickerCalendarComponent implements OnInit, OnChanges {
 
   public ngOnChanges(changes) {
     if (changes) {
+      if (changes.currentDate) {
+        this.today = this._getToday();
+      }
+
       if (changes.date) {
         this.selected = splitDateByComponents(this.date);
         this.updateDaysHighlighted();
@@ -362,6 +365,14 @@ export class FsDatePickerCalendarComponent implements OnInit, OnChanges {
     }
 
     return month;
+  }
+
+  private _getToday() {
+    return {
+      date: format(this.currentDate, 'yyyy-MM-dd'),
+      month: this.currentDate.getMonth(),
+      year: this.currentDate.getFullYear(),
+    };
   }
 
   /**

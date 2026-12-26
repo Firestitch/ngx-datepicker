@@ -8,6 +8,7 @@ import {
 
 import { FsChipComponent } from '@firestitch/chip';
 
+import { getNow } from '../../../libs/common/helpers/get-now';
 import { IDatePresetItem } from '../../../libs/common/interfaces/date-preset.interface';
 import { WeekDays } from '../../../libs/common/types/week-days.type';
 import { matchDatePreset } from '../../../libs/components/presets/helpers/match-date-preset';
@@ -59,6 +60,7 @@ export class FsDatePickerPresetChipComponent implements OnChanges {
   public ngOnChanges(): void {
     this.preset = matchDatePreset(this.from, this.to, {
       weekStartsOn: this.weekStartsOn ?? this._globalConfig?.weekStartsOn,
+      now: getNow(this._globalConfig?.timezone),
     });
   }
 

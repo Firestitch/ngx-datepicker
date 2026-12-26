@@ -70,7 +70,10 @@ export class FsDateCalendarPickerComponent implements OnInit, OnChanges, Control
   public monthChange = new EventEmitter<Date>();
 
   private readonly _datePickerModel =
-    new FsDatePickerDialogModel({ view: PickerViewType.Date });
+    new FsDatePickerDialogModel({
+      view: PickerViewType.Date,
+      timezone: this._globalConfig?.timezone,
+    });
 
   private _onChange: (value: Date | null) => void;
   private _onTouch: () => void;

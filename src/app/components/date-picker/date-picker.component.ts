@@ -119,6 +119,7 @@ export class FsDatePickerComponent extends FsDatePickerBaseComponent implements 
           startOfDay: this.startOfDay,
           components: this._getDefaultComponents(),
           weekStartsOn: this.weekStartsOn,
+          timezone: this._globalConfig.timezone,
           showNow: this.showNow,
         });
 

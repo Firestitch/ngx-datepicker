@@ -24,6 +24,8 @@ export interface IDialogFactoryOptions {
   pickerRef?: RangePickerRef;
   rangeType?: 'from' | 'to';
   weekStartsOn?: WeekDays
+  /** The zone whose date counts as today (`IFsDatePickerConfig.timezone`). */
+  timezone?:    string;
   showNow?:     boolean;
   preset?:      boolean;
   presets?:     IFsDatePickerPreset[];

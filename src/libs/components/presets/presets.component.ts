@@ -32,9 +32,12 @@ export class FsDatePickerPresetsComponent {
    */
   public presets = input<IFsDatePickerPreset[] | null>(null);
 
+  /** The day the presets count from; the reader's own when not given. */
+  public now = input<Date>();
+
   public presetChange = output<string>();
 
-  public items = computed(() => getPresetList(this.presets(), this.weekStartsOn()));
+  public items = computed(() => getPresetList(this.presets(), this.weekStartsOn(), this.now()));
 
   // The preset just clicked, marked while the list is open.
   public selected = signal<string | null>(null);

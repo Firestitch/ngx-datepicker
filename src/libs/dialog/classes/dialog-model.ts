@@ -18,6 +18,7 @@ import { RangePickerRef } from '../../../app/classes/range-picker-ref';
 import { IFsDatePickerPreset } from '../../../app/interfaces/datepicker-preset.interface';
 import { WeekDay } from '../../../libs/common/enums';
 import { PickerViewType } from '../../common/enums';
+import { getNow } from '../../common/helpers/get-now';
 import { IDatePickerPeriod } from '../../common/interfaces/period.interface';
 import { WeekDays } from '../../common/types/week-days.type';
 import { getPresetDates } from '../../components/presets/helpers/get-preset-dates';
@@ -293,6 +294,7 @@ export class FsDatePickerDialogModel {
 
   private _initCalendar(options: IDialogFactoryOptions) {
     this._pickerOptions = { ...options };
+    this._now$.next(getNow(options.timezone));
     this.view = options.view;
     this._calendarMode = options.view;
     this.minYear = options.minYear;
@@ -340,16 +342,16 @@ export class FsDatePickerDialogModel {
     switch (this.view) {
       case PickerViewType.Week: {
         this.period = (options.modelValue as IDatePickerPeriod);
-        this.calendarDate = (options.modelValue as IDatePickerPeriod)?.from || new Date();
+        this.calendarDate = (options.modelValue as IDatePickerPeriod)?.from || this.now;
       } break;
 
       case PickerViewType.MonthRange: {
-        this.calendarDate = (options.modelValue as Date) || new Date();
+        this.calendarDate = (options.modelValue as Date) || this.now;
       } break;
 
       default: {
         this.model = (options.modelValue as Date);
-        this.calendarDate = (options.modelValue as Date) || new Date();
+        this.calendarDate = (options.modelValue as Date) || this.now;
       }
     }
   }

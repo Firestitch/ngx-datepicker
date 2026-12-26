@@ -5,6 +5,7 @@
     <fs-date-picker-presets
       [weekStartsOn]="datePickerModel.weekStartsOn"
       [presets]="datePickerModel.presets"
+      [now]="datePickerModel.now"
       (presetChange)="presetChanged($event)">
     </fs-date-picker-presets>
   }
@@ -32,6 +33,7 @@
             [disabledDates]="datePickerModel.disabledDates$ | async"
             [weekStartsOn]="datePickerModel.weekStartsOn"
             [showToday]="datePickerModel.showNow"
+            [currentDate]="datePickerModel.now"
             (hoverDay)="dayHovered($event)"
             (change)="dateChanged($event)">
           </fs-date-picker-calendar>
@@ -46,6 +48,7 @@
             [disabledDates]="datePickerModel.disabledDates$ | async"
             [weekStartsOn]="datePickerModel.weekStartsOn"
             [showToday]="datePickerModel.showNow"
+            [currentDate]="datePickerModel.now"
             (hoverDay)="dayHovered($event)"
             (change)="dateChanged($event)">
           </fs-date-picker-calendar>

@@ -202,6 +202,7 @@ export class FsDateRangeFieldComponent implements DoCheck {
       pickerRef: this._pickerRef,
       rangeType: end,
       weekStartsOn: this.weekStartsOn() ?? this._config.weekStartsOn,
+      timezone: this._config.timezone,
       showNow: this.showNow(),
       preset: this._config.preset,
       presets: this._config.presets,

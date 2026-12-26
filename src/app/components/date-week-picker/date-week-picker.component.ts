@@ -90,6 +90,7 @@ export class FsDateWeekPickerComponent extends FsDatePickerBaseComponent {
         seedDate: this.seedDate,
         periodWeeks: this.period,
         weekStartsOn: this.weekStartsOn,
+        timezone: this._globalConfig.timezone,
       },
     );
 

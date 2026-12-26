@@ -5,6 +5,7 @@
     <fs-date-picker-presets
       [weekStartsOn]="datePickerModel.weekStartsOn"
       [presets]="datePickerModel.presets"
+      [now]="datePickerModel.now"
       (presetChange)="presetChanged($event)">
     </fs-date-picker-presets>
   }
@@ -33,6 +34,7 @@
             [weekStartsOn]="datePickerModel.weekStartsOn"
             [periodWeeks]="datePickerModel.periodWeeks"
             [showToday]="datePickerModel.showNow"
+            [currentDate]="datePickerModel.now"
             (change)="dateChanged($event)"
             (periodChange)="periodChanged($event)">
           </fs-date-picker-calendar>

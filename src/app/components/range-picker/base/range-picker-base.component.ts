@@ -183,6 +183,7 @@ export abstract class RangePickerComponent<D = any> extends FsPickerBaseComponen
         pickerRef: this._pickerRef,
         rangeType: this._type,
         weekStartsOn: this.weekStartsOn,
+        timezone: this._globalConfig.timezone,
         showNow: this.showNow,
         preset: this._globalConfig.preset,
         presets: this._globalConfig.presets,
